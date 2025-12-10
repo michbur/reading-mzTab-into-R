@@ -32,7 +32,7 @@ DT::datatable(dt_source,
               ),
               extensions = "Buttons"
 ) |> 
-  DT::formatStyle(1L:ncol(import_df) + 2, # +2 because two first columns are file name and validator
+  DT::formatStyle(1L:ncol(import_df) + 1L, # +1L because two first columns are file name and validator
                   backgroundColor = DT::styleEqual(levels = c("crash", "silent failure", "success"), 
                                                    values = c("#fc8d59", "grey83", "#91cf60"))) 
 ```
