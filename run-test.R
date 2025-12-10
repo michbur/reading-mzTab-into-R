@@ -1,10 +1,14 @@
 renv::activate(profile = "rendering")
-if(!require("callr")) {
+if (!require("callr")) {
   renv::restore()
   require("callr")
 }
 
-for(ith_file in list.files("test-scripts", full.names = TRUE, pattern = "test-")) {
+for (ith_file in list.files(
+  "test-scripts",
+  full.names = TRUE,
+  pattern = "test-"
+)) {
   source(ith_file)
 }
 
@@ -18,14 +22,21 @@ all_imports <- lapply(all_test_functions, function(ith_test_fun) {
   setNames(gsub("^test_", "", all_test_functions))
 
 import_df <- lapply(names(all_imports), function(ith_name) {
-  factor(all_imports[[ith_name]][[1]], levels = c("error", "silent failure", "success"))
+  factor(
+    all_imports[[ith_name]][[1]],
+    levels = c("error", "silent failure", "success")
+  )
 }) |>
   do.call(cbind.data.frame, args = _) |>
   data.frame() |>
-  setNames(names(all_imports)) 
+  setNames(names(all_imports))
 
 
-jmztabm_commands <- paste0("java -jar jmztabm-cli.jar -c ", all_files, " -l Info")
+jmztabm_commands <- paste0(
+  "java -jar jmztabm-cli.jar -c ",
+  all_files,
+  " -l Info"
+)
 
 jmztabm_res <- lapply(jmztabm_commands, function(ith_command) {
   system(ith_command, intern = TRUE)
@@ -33,6 +44,3 @@ jmztabm_res <- lapply(jmztabm_commands, function(ith_command) {
 
 unlink("docs")
 rmarkdown::render("index.Rmd", output_dir = "docs")
-
-
-
