@@ -22,6 +22,10 @@ The GitHub Pages interface presents the rendered evaluation and shows how differ
 
 Clone the repository and install [jmzTab-m](https://github.com/lifs-tools/jmzTab-m).
 
+```shell
+bash install-jmzTabm.sh
+```
+
 Then, execute the following scripts:
 
 ``` r
